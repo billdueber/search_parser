@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
-module Transform
-  class OpenSearch
+require_relative "search_string"
 
+module Transform
+  class OpenSearch < SearchString
   end
 end

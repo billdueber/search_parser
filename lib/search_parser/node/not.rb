@@ -11,5 +11,6 @@ module SearchParser::Node
         "(NOT #{super})"
       end
     end
+
   end
 end

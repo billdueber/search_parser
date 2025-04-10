@@ -9,10 +9,6 @@ module Transform
         @klass = self.class
       end
 
-      def term_transform(term_node)
-        term_node.value
-      end
-
       def tokens_transform(tokens_node)
         tokens_node.to_s
       end
@@ -51,8 +47,6 @@ module Transform
           and_transform(node)
         when SearchParser::Node::Or
           or_transform(node)
-        when SearchParser::Node::Term
-          term_transform(node)
         when SearchParser::Node::Phrase
           phrase_transform(node)
         when SearchParser::Node::Not

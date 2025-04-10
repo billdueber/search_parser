@@ -57,3 +57,5 @@ a AND NOT title:a b | a AND (NOT title:(a b)) | Testing AND NOT
 NOT title:(NOT a b OR c) | NOT title:((NOT (a b)) OR c)| NOT within fielded
 
 a b ANDc OR ORe | (a b ANDc) OR ORe | Make sure AND/OR/NOT must be followed by a break
+
+NOT( title:(a) b) | NOT | NOT can take multi-clause

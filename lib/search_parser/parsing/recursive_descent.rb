@@ -119,6 +119,7 @@ module SearchParser::Parsing
       end
     end
 
+
     def parse_not(context)
       context = contextify(context)
       context.skip SPACE
@@ -138,6 +139,8 @@ module SearchParser::Parsing
       else
         parse_value(context)
       end
+    rescue => e
+      require "pry"; binding.pry
     end
 
     def parse_value(context)
