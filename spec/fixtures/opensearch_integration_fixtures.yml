@@ -1,0 +1,459 @@
+# OpenSearch Integration Test Fixtures
+#
+# Each test case transforms a query string via SearchParser::Transformer::OpenSearch,
+# runs it against a live OpenSearch index, and asserts that the documents listed in
+# `matches` are returned while those in `excludes` are not.
+#
+# Field mapping: all text/standard analyzer so term queries are case-insensitive
+# across the board. This keeps the focus on transformer correctness, not analyzer
+# semantics.
+
+mapping:
+  title:       { type: text, analyzer: standard }
+  description: { type: text, analyzer: standard }
+  author:       { type: text, analyzer: standard }
+  date:         { type: text, analyzer: standard }
+
+documents:
+  - id: hemingway_wind
+    title: "Wind Rises"
+    description: "A story of wind sweeping across the plains"
+    author: "Hemingway"
+    date: 1926
+
+  - id: fitzgerald_gatsby
+    title: "The Great Gatsby"
+    description: "A story of wealth and tragedy"
+    author: "Fitzgerald"
+    date: 1925
+
+  - id: hemingway_tragedy
+    title: "Tragedy in the Wind"
+    description: "A tale of wind and loss"
+    author: "Hemingway"
+    date: 1930
+
+  - id: gatsby_returns
+    title: "Gatsby Returns"
+    description: "The tragedy returns to the great plains"
+    author: "Fitzgerald"
+    date: 1932
+
+  - id: austen_pride
+    title: "Pride and Prejudice"
+    description: "A story of love and manners in England"
+    author: "Austen"
+    date: 1813
+
+# Each test case:
+#   name       — human-readable label, shown on test failure
+#   query      — the search string fed to the parser then transformer
+#   matches    — doc IDs that MUST be in the result set
+#   excludes   — doc IDs that MUST NOT be in the result set
+#   category   — groups tests by the transformer feature being exercised
+
+test_cases:
+  # ═══════════════════════════════════════════════════════════════════════
+  # Term — single unfielded word → multi_match best_fields
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "basic term finds docs with that word"
+    query: wind
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: term
+
+  - name: "term with only one hit"
+    query: plains
+    matches: [hemingway_wind, gatsby_returns]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, austen_pride]
+    category: term
+
+  - name: "non-existent term returns nothing"
+    query: xyzzy
+    matches: []
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: term
+
+  - name: "term matching multiple docs"
+    query: tragedy
+    matches: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    excludes: [hemingway_wind, austen_pride]
+    category: term
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Terms — adjacent unfielded words → multi_match operator:or
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "OR semantics — either word suffices"
+    query: sweeping tragedy
+    matches: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    excludes: [austen_pride]
+    category: terms
+
+  - name: "OR — both words in one doc, partial in others"
+    query: wind rises
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: terms
+
+  - name: "OR — one term scoring on different docs"
+    query: love wind
+    matches: [hemingway_wind, hemingway_tragedy, austen_pride]
+    excludes: [fitzgerald_gatsby, gatsby_returns]
+    category: terms
+
+  - name: "three-word OR"
+    query: wealth story wind
+    matches: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, austen_pride]
+    excludes: [gatsby_returns]
+    category: terms
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Phrase — quoted string → multi_match type:phrase
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "phrase — adjacent words only"
+    query: '"wind rises"'
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: phrase
+
+  - name: "phrase — reversed order does not match"
+    query: '"wind tragedy"'
+    matches: []
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: phrase
+
+  - name: "phrase — full desc span"
+    query: '"story of wealth and tragedy"'
+    matches: [fitzgerald_gatsby]
+    excludes: [hemingway_wind, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: phrase
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Fielded term — field:value → match { field => { query: value } }
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "fielded term — title match"
+    query: "title:great"
+    matches: [fitzgerald_gatsby]
+    excludes: [hemingway_wind, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: fielded_term
+
+  - name: "fielded term — author match"
+    query: "author:hemingway"
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: fielded_term
+
+  - name: "fielded term — description match"
+    query: "description:plains"
+    matches: [hemingway_wind, gatsby_returns]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, austen_pride]
+    category: fielded_term
+
+  - name: "fielded term — same word, different field, different results"
+    query: "title:wind"
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: fielded_term
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Fielded phrase — field:"multi word" → match_phrase
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "fielded phrase — title exact sequence"
+    query: 'title:"wind rises"'
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: fielded_phrase
+
+  - name: "fielded phrase — description exact span"
+    query: 'description:"tale of wind"'
+    matches: [hemingway_tragedy]
+    excludes: [hemingway_wind, fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: fielded_phrase
+
+  - name: "fielded phrase — full title"
+    query: 'title:"pride and prejudice"'
+    matches: [austen_pride]
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    category: fielded_phrase
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Fielded terms — field:word1 word2 → match { field => { ..., operator: or } }
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "fielded terms — operator:or on title"
+    query: "title:wind rises"
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: fielded_terms
+
+  - name: "fielded terms — OR spreads across title hits"
+    query: "title:great gatsby"
+    matches: [fitzgerald_gatsby, gatsby_returns]
+    excludes: [hemingway_wind, hemingway_tragedy, austen_pride]
+    category: fielded_terms
+
+  - name: "fielded terms — OR with both terms in one doc only"
+    query: "title:gatsby returns"
+    matches: [fitzgerald_gatsby, gatsby_returns]
+    excludes: [hemingway_wind, hemingway_tragedy, austen_pride]
+    category: fielded_terms
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Explicit AND — word AND word → bool.must
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "AND — both terms required"
+    query: "wind AND rises"
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: explicit_and
+
+  - name: "AND — differs from OR (must != should)"
+    query: "wind AND tragedy"
+    matches: [hemingway_tragedy]
+    excludes: [hemingway_wind, fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: explicit_and
+
+  - name: "AND — both in description"
+    query: "story AND tragedy"
+    matches: [fitzgerald_gatsby]
+    excludes: [hemingway_wind, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: explicit_and
+
+  - name: "AND — three terms all required"
+    query: "wind AND story AND sweeping"
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: explicit_and
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Explicit OR — word OR word → bool.should minimum_should_match:1
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "OR — either term suffices"
+    query: "wind OR tragedy"
+    matches: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    excludes: [austen_pride]
+    category: explicit_or
+
+  - name: "OR — disjoint coverage"
+    query: "wind OR plains"
+    matches: [hemingway_wind, hemingway_tragedy, gatsby_returns]
+    excludes: [fitzgerald_gatsby, austen_pride]
+    category: explicit_or
+
+  - name: "OR — one real term, one fake"
+    query: "xyzzy OR tragedy"
+    matches: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    excludes: [hemingway_wind, austen_pride]
+    category: explicit_or
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # NOT — NOT word → bool.must_not
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "NOT — standalone excludes matching docs"
+    query: "NOT wind"
+    matches: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    excludes: [hemingway_wind, hemingway_tragedy]
+    category: not
+
+  - name: "NOT — side effect: must_not only has no positive criteria"
+    query: "NOT tragedy"
+    matches: [hemingway_wind, austen_pride]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    category: not
+
+  - name: "AND with NOT — both must and must_not"
+    query: "wind AND NOT tragedy"
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: not
+
+  - name: "AND with NOT — reversed"
+    query: "tragedy AND NOT wind"
+    matches: [fitzgerald_gatsby, gatsby_returns]
+    excludes: [hemingway_wind, hemingway_tragedy, austen_pride]
+    category: not
+
+  - name: "NOT with non-existent term matches everything"
+    query: "NOT xyzzy"
+    matches: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    excludes: []
+    category: not
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # MultiClause — adjacent independent clauses → bool.should minimum_should_match:1
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "MultiClause — fielded + unfielded, any clause matches"
+    query: "tragedy author:hemingway"
+    matches: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    excludes: [austen_pride]
+    category: multiclause
+
+  - name: "MultiClause — asymmetric clauses"
+    query: "plains author:hemingway"
+    matches: [hemingway_wind, hemingway_tragedy, gatsby_returns]
+    excludes: [fitzgerald_gatsby, austen_pride]
+    category: multiclause
+
+  - name: "MultiClause — one-clause-only coverage"
+    query: "story author:fitzgerald"
+    matches: [hemingway_wind, fitzgerald_gatsby, gatsby_returns, austen_pride]
+    excludes: [hemingway_tragedy]
+    category: multiclause
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Range in AND — range child hoisted to bool.filter
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "range in AND — hoisted to filter"
+    query: "tragedy AND date:[1926 TO 1930]"
+    matches: [hemingway_tragedy]
+    excludes: [hemingway_wind, fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: range_and
+
+  - name: "range in AND — wind match + date filter"
+    query: "wind AND date:[1926 TO 1929]"
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: range_and
+
+  - name: "range inequality in AND — gt"
+    query: "tragedy AND date:[> 1930]"
+    matches: [gatsby_returns]
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, austen_pride]
+    category: range_and
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Range in OR — stays in bool.should, NOT hoisted to filter
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "range in OR — stays in should"
+    query: "tragedy OR date:[1926 TO 1930]"
+    matches: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    excludes: [austen_pride]
+    category: range_or
+
+  - name: "range inequality in OR"
+    query: "wind OR date:[< 1926]"
+    matches: [hemingway_wind, hemingway_tragedy, fitzgerald_gatsby, austen_pride]
+    excludes: [gatsby_returns]
+    category: range_or
+
+  - name: "range OR with fielded term"
+    query: "author:hemingway OR date:[> 1930]"
+    matches: [hemingway_wind, hemingway_tragedy, gatsby_returns]
+    excludes: [fitzgerald_gatsby, austen_pride]
+    category: range_or
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Range standalone — bare range wraps in bool.filter
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "standalone range — gte+lte"
+    query: "date:[1926 TO 1930]"
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: range_standalone
+
+  - name: "standalone range inequality — gte"
+    query: "date:[>= 1930]"
+    matches: [hemingway_tragedy, gatsby_returns]
+    excludes: [hemingway_wind, fitzgerald_gatsby, austen_pride]
+    category: range_standalone
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Range inequality — field:[op value] → range single bound
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "inequality — lt"
+    query: "date:[< 1926]"
+    matches: [fitzgerald_gatsby, austen_pride]
+    excludes: [hemingway_wind, hemingway_tragedy, gatsby_returns]
+    category: range_inequality
+
+  - name: "inequality — gt"
+    query: "date:[> 1930]"
+    matches: [gatsby_returns]
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, austen_pride]
+    category: range_inequality
+
+  - name: "inequality — lte"
+    query: "date:[<= 1926]"
+    matches: [hemingway_wind, fitzgerald_gatsby, austen_pride]
+    excludes: [hemingway_tragedy, gatsby_returns]
+    category: range_inequality
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Fielded boolean — field:(expr) → transform_in_field threading
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "fielded AND — both terms required in same field"
+    query: "title:(wind AND rises)"
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: fielded_bool
+
+  - name: "fielded OR — either term in same field"
+    query: "title:(wind OR tragedy)"
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: fielded_bool
+
+  - name: "fielded NOT — exclusion in single field"
+    query: "title:(NOT rises)"
+    matches: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    excludes: [hemingway_wind]
+    category: fielded_bool
+
+  - name: "fielded OR — author field"
+    query: "author:(hemingway OR fitzgerald)"
+    matches: [hemingway_wind, hemingway_tragedy, fitzgerald_gatsby, gatsby_returns]
+    excludes: [austen_pride]
+    category: fielded_bool
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Complex — deeply nested, mixed clauses
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "OR inside AND with range filter"
+    query: "(wind OR tragedy) AND date:[1930 TO 1930]"
+    matches: [hemingway_tragedy]
+    excludes: [hemingway_wind, fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: complex
+
+  - name: "fielded AND with OR inside"
+    query: "title:gatsby AND (wind OR tragedy)"
+    matches: [fitzgerald_gatsby, gatsby_returns]
+    excludes: [hemingway_wind, hemingway_tragedy, austen_pride]
+    category: complex
+
+  - name: "AND with NOT containing OR with range"
+    query: "wind AND NOT (tragedy OR date:[< 1926])"
+    matches: [hemingway_wind]
+    excludes: [fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: complex
+
+  - name: "fielded bool + unfielded bool + range"
+    query: "author:hemingway AND (wind OR tragedy)"
+    matches: [hemingway_wind, hemingway_tragedy]
+    excludes: [fitzgerald_gatsby, gatsby_returns, austen_pride]
+    category: complex
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # Edge cases
+  # ═══════════════════════════════════════════════════════════════════════
+  - name: "non-existent field returns nothing"
+    query: "nofield:xyzzy"
+    matches: []
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: edge
+
+  - name: "contradictory must + must_not"
+    query: "wind AND NOT wind"
+    matches: []
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns, austen_pride]
+    category: edge
+
+  - name: "double NOT — two exclusions conjuncted"
+    query: "NOT tragedy AND NOT wind"
+    matches: [austen_pride]
+    excludes: [hemingway_wind, fitzgerald_gatsby, hemingway_tragedy, gatsby_returns]
+    category: edge
+
+  - name: "phrase matching literal AND/OR keywords"
+    query: '"story of"'
+    matches: [hemingway_wind, fitzgerald_gatsby, austen_pride]
+    excludes: [hemingway_tragedy, gatsby_returns]
+    category: edge
