@@ -8,12 +8,10 @@ Gem::Specification.new do |spec|
   spec.authors = ["Bill Dueber"]
   spec.email = ["bill@dueber.com"]
 
-  spec.summary = "TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "TODO: Write a longer description or delete this line."
+  spec.summary = "Parser for a basic search query language with OpenSearch/ElasticSearch target"
   spec.homepage = "https://github.com/billdueber/search_parser"
   spec.required_ruby_version = ">= 3.2.0"
 
-  spec.metadata["allowed_push_host"] = "TODO: Set to your gem server 'https://example.com'"
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/billdueber/search_parser"
   spec.metadata["changelog_uri"] = "https://github.com/billdueber/search_parser/blob/main/CHANGELOG.md"
