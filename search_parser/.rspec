@@ -1,0 +1,5 @@
+# --format documentation
+--format json
+#--only-failures
+--color
+--require spec_helper

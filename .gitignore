@@ -9,3 +9,11 @@
 
 # rspec failure tracking
 .rspec_status
+
+.idea/
+coverage/
+.pg*
+pi*
+*.iml
+failures.json
+mcp.json
