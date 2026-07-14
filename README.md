@@ -1,4 +1,4 @@
-# SearchParser
+# SearchParser gem
 
 TODO: Delete this and the text below, and describe your gem
 
