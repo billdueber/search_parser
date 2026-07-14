@@ -1,7 +1,7 @@
 {
   "RSpec": {
     "coverage": {
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser.rb": {
         "lines": [
           null,
           null,
@@ -112,7 +112,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/node.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/node.rb": {
         "lines": [
           null,
           null,
@@ -218,7 +218,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/term.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/term.rb": {
         "lines": [
           null,
           null,
@@ -256,7 +256,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/terms.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/terms.rb": {
         "lines": [
           null,
           null,
@@ -302,7 +302,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/phrase.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/phrase.rb": {
         "lines": [
           null,
           null,
@@ -326,7 +326,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/and_node.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/and_node.rb": {
         "lines": [
           null,
           null,
@@ -350,7 +350,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/or_node.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/or_node.rb": {
         "lines": [
           null,
           null,
@@ -389,7 +389,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/not_node.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/not_node.rb": {
         "lines": [
           null,
           null,
@@ -427,7 +427,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/fielded.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/fielded.rb": {
         "lines": [
           null,
           null,
@@ -470,7 +470,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/fielded_inequality.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/fielded_inequality.rb": {
         "lines": [
           null,
           null,
@@ -517,7 +517,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/fielded_range.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/fielded_range.rb": {
         "lines": [
           null,
           null,
@@ -565,7 +565,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/multi_clause.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/multi_clause.rb": {
         "lines": [
           null,
           null,
@@ -605,7 +605,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/empty.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/empty.rb": {
         "lines": [
           null,
           null,
@@ -641,7 +641,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/ast/search.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/ast/search.rb": {
         "lines": [
           null,
           null,
@@ -687,7 +687,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/parser.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/parser.rb": {
         "lines": [
           null,
           null,
@@ -959,7 +959,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/fielded_parser.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/fielded_parser.rb": {
         "lines": [
           null,
           null,
@@ -1090,7 +1090,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/transformer.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/transformer.rb": {
         "lines": [
           1,
           1,
@@ -1144,7 +1144,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/transformer/search_string.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/transformer/search_string.rb": {
         "lines": [
           null,
           null,
@@ -1205,7 +1205,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/transformer/json_struct.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/transformer/json_struct.rb": {
         "lines": [
           null,
           null,
@@ -1310,7 +1310,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/ast/deep_dup_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/ast/deep_dup_spec.rb": {
         "lines": [
           null,
           null,
@@ -1670,7 +1670,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser_spec_support.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser_spec_support.rb": {
         "lines": [
           null,
           null,
@@ -1681,7 +1681,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/ast/structure_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/ast/structure_spec.rb": {
         "lines": [
           null,
           null,
@@ -1939,7 +1939,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/ast_traversal_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/ast_traversal_spec.rb": {
         "lines": [
           null,
           null,
@@ -2245,7 +2245,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/boolean_and_structure_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/boolean_and_structure_spec.rb": {
         "lines": [
           null,
           null,
@@ -2415,7 +2415,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/error_and_creation_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/error_and_creation_spec.rb": {
         "lines": [
           null,
           null,
@@ -2501,7 +2501,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/fielded_parser_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/fielded_parser_spec.rb": {
         "lines": [
           null,
           null,
@@ -2877,7 +2877,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/fielded_searches_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/fielded_searches_spec.rb": {
         "lines": [
           null,
           null,
@@ -3061,7 +3061,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/parser_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/parser_spec.rb": {
         "lines": [
           null,
           null,
@@ -3302,7 +3302,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/red_herrings_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/red_herrings_spec.rb": {
         "lines": [
           null,
           null,
@@ -3371,7 +3371,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/terms_and_phrases_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/terms_and_phrases_spec.rb": {
         "lines": [
           null,
           null,
@@ -3470,7 +3470,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/transformer/json_struct_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/transformer/json_struct_spec.rb": {
         "lines": [
           null,
           null,
@@ -3606,7 +3606,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/transformer/opensearch_integration_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/transformer/opensearch_integration_spec.rb": {
         "lines": [
           null,
           null,
@@ -3711,7 +3711,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/transformer/opensearch_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/transformer/opensearch_spec.rb": {
         "lines": [
           null,
           null,
@@ -4078,7 +4078,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/lib/search_parser/transformer/opensearch.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/lib/search_parser/transformer/opensearch.rb": {
         "lines": [
           null,
           null,
@@ -4282,7 +4282,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser/transformer/search_string_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser/transformer/search_string_spec.rb": {
         "lines": [
           null,
           null,
@@ -4373,7 +4373,7 @@
           null
         ]
       },
-      "/Users/dueberb/devel/mlibrary/search_parser/search_parser/spec/search_parser_spec.rb": {
+      "/Users/dueberb/devel/mlibrary/search_parser/spec/search_parser_spec.rb": {
         "lines": [
           null,
           null,
@@ -4922,6 +4922,6 @@
         ]
       }
     },
-    "timestamp": 1783961932
+    "timestamp": 1783989639
   }
 }

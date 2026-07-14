@@ -1,0 +1,49 @@
+.bundle/
+.cache/
+.coverage/
+.doc/
+_ext/
+gemfiles/
+log/
+node_modules/
+pkg/
+public/system/
+tmp/
+vendor/
+*.bak
+*.swp
+*.log
+*.pid
+*.pid.lock
+*.yml.bak
+
+Gemfile.lock
+*.gem
+*.gemspec
+
+# Editor directories and files
+.idea/
+*.rspec
+.rspec_history
+.gitattributes
+
+# Documentation
+**/doc/*.html
+**/doc/pdf
+
+# Test coverage
+coverage/
+*.gcov
+lcov.data
+lcov.info
+
+# RDoc
+/.yardoc
+/docs
+
+# Ruby profiling
+perftools.profile.dat
+
+# Pry
+.ruby-build
+.rvmrc

@@ -2,7 +2,7 @@ Code Coverage Report
 ====================
 
 Project name: Search parser
-Created at: 2026-07-13 12:58:52 -0400
+Created at: 2026-07-13 20:40:39 -0400
 
 |Coverage|File|Total lines|Total missed|Missing line numbers|
 |--:|:--|--:|--:|:--|
