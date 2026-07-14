@@ -17,11 +17,13 @@ jobs:
 
     services:
       opensearch:
-        image: opensearchproject/opensearch:2
+        image: opensearchproject/opensearch:3
         env:
-          OPENSEARCH_DISABLE_SECURITY_PLUGIN: 'true'
-          OPENSEARCH_MEMORY_LOCK: 'false'
+          discovery.type: single-node
+          plugins.security.disabled: 'true'
+          DISABLE_SECURITY: 'true'
           DISABLE_INSTALL_DEMO_CONFIG: 'true'
+          OPENSEARCH_INITIAL_ADMIN_PASSWORD: 'IntegrationTest!'
         ports:
           - 9200:9200
         options: >-
