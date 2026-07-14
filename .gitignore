@@ -47,3 +47,5 @@ perftools.profile.dat
 # Pry
 .ruby-build
 .rvmrc
+.pi
+coverage
